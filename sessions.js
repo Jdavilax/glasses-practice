@@ -9,10 +9,12 @@ const MAX = 200; // the whole answer must be readable on the confirm screen
 
 const sessions = [
   { id: 'a', name: 'Flower shop - price list', pc: 'Desk 2', status: 'waiting',
+    about: 'The new price list is ready. 14 prices changed.', needs: 'May I replace the old list with this one?',
     message: 'The new price list is ready. I changed 14 prices and left the wedding packages as they were.\n\nTwo prices looked wrong in the old list: the small rose box was 4 dollars and the big one was 3 dollars. I think they were switched, so I put the big one at 4 and the small one at 3.\n\nI also moved the summer flowers to their own page, because the first page was too long to read on a phone.\n\nMay I replace the old list with this one?' },
   { id: 'b', name: 'Bike club - ride calendar', pc: 'Laptop 1', status: 'waiting',
     message: 'Two rides fall on the same Saturday. Should I move the short ride to Sunday?' },
   { id: 'c', name: 'Bakery - menu photos', pc: 'Desk 1', status: 'working',
+    about: '9 of 12 photos are finished.', needs: 'Nothing right now.',
     message: 'I finished 9 of 12 photos. The next one is the lemon cake. Nothing is needed from you.' },
   { id: 'd', name: 'Book club - sign-up page', pc: 'Desk 3', status: 'working',
     message: 'I am checking the page on a small phone screen. I will tell you when it is done.' },
@@ -59,13 +61,16 @@ const screens = {
     const next = button('next', '', () => show(at + 1 < all.length ? at + 1 : 0));
     app.append(head(s.name), el('div', { className: 'head' }, statusLine(s), count), box,
       el('div', { className: 'row' }, next, button('answer', 'Answer', () => open({ screen: 'answer', id: s.id }))));
-    const all = pages(box, s.message);
+    // Short version first, when there is one; the whole message follows on the same screen.
+    const short = s.about ? [`${s.about}\n\nNeeds from you:\n${s.needs}`] : [];
+    const all = [...short, ...pages(box, s.message)];
     let at;
     function show(n) {
       at = n;
       box.textContent = all[n];
-      count.textContent = `Page ${n + 1} of ${all.length}`;
-      next.textContent = n + 1 < all.length ? 'Next page' : 'First page';
+      const isShort = n < short.length;
+      count.textContent = isShort ? 'Short version' : `Page ${n + 1 - short.length} of ${all.length - short.length}`;
+      next.textContent = isShort ? 'Read it all' : n + 1 < all.length ? 'Next page' : short.length ? 'Short version' : 'First page';
       history.replaceState({ ...history.state, page: n }, '');
     }
     next.hidden = all.length === 1;

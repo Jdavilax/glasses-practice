@@ -9,7 +9,7 @@ h1 { font-size: 28px; line-height: 1.2; }
 .box { flex: 1; min-height: 0; overflow: hidden; font-size: 28px; white-space: pre-line; overflow-wrap: anywhere; }
 .row { display: flex; gap: 12px; }
 .row > * { flex: 1; }
-button, input, a.go { flex-shrink: 0; width: 100%; min-height: 88px; padding: 8px 16px; font: bold 26px/1.25 system-ui, sans-serif; color: #fff; background: #1c1e21; border: 4px solid #3a3d42; border-radius: 20px; }
+button, input, .go { flex-shrink: 0; width: 100%; min-height: 88px; padding: 8px 16px; font: bold 26px/1.25 system-ui, sans-serif; color: #fff; background: #1c1e21; border: 4px solid #3a3d42; border-radius: 20px; }
 .list button { text-align: left; }
 a.go { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .big { font-size: 64px; font-weight: bold; line-height: 1.1; }
@@ -19,6 +19,7 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
 dd { margin: 0; text-align: right; font-weight: bold; }
 small { display: block; font-size: 22px; font-weight: normal; color: #e4e6eb; }
 input::placeholder { color: #b0b3b8; opacity: 1; }
+/* Stays below .go: a stronger rule there once hid the highlight on the start page. */
 :focus { outline: none; border-color: #78beff; background: #23425f; }
 .waiting { color: #ffd27a; }
 .done { color: #8fe3a8; }
