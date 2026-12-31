@@ -1,7 +1,6 @@
 // Two tests: YouTube's own embedded player, and a plain video file made for this page. Nothing is downloaded from YouTube.
 const YOUTUBE_ID = 'aqz-KE-bpKQ'; // "Big Buck Bunny", published by Blender, free to show
 const ERRORS = { 2: 'wrong video number', 5: 'the player cannot run here', 100: 'video not found', 101: 'the owner does not allow it here', 150: 'the owner does not allow it here', 153: 'YouTube could not tell which page is asking' };
-const button = (id, text, onclick) => el('button', { id, textContent: text, onclick });
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let timer;
 

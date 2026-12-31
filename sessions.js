@@ -22,12 +22,10 @@ const sessions = [
     message: 'The holiday hours are on the practice page. Nothing else is open.' },
 ];
 
-const head = (title, right = 'PRACTICE') =>
-  el('div', { className: 'head' }, el('h1', { textContent: title }), el('span', { className: 'tag', textContent: right }));
-const button = (id, text, onclick) => el('button', { id, textContent: text, onclick });
 const statusLine = (s) => el('small', { className: s.status, textContent: `${STATUS[s.status]} · ${s.pc}` });
 
-// Back on the glasses is the browser's Back, so every screen is one history entry (the glasses keep at most five).
+// Back on the glasses is the browser's Back, so every screen is one history entry. The glasses keep at most five:
+// start page, list, message, answer, confirm. That is the limit; a sixth screen would break Back.
 function open(state) {
   history.replaceState({ ...history.state, focus: document.activeElement.id }, '');
   history.pushState(state, '');
